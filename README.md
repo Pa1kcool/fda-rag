@@ -5,11 +5,9 @@ of **real, public FDA documents**, answers using **only** what it found, and **c
 so the room can check the answer. The lesson is the habit: in high-stakes work, trust the answer
 you can verify, not the one that merely sounds confident.
 
-It is built for the constraint you wanted: the page is **static (GitHub Pages)**, and the model
-runs behind a tiny **free proxy** so your API key is never exposed.
 
 ## What is in here
-- `index.html`, `app.js`, `config.js` — the static site (deploy to GitHub Pages).
+- `index.html`, `app.js`, `config.js` — the site (deploy to GitHub Pages).
 - `corpus.js` — the knowledge base. Ships with safe FDA facts; replace with live data (below).
 - `scripts/fetch_corpus.mjs` — pulls **real openFDA** drug labels and food recalls into `corpus.js`.
 - `cloudflare-worker.js` — the free proxy that holds your key and calls the model.
@@ -21,9 +19,6 @@ runs behind a tiny **free proxy** so your API key is never exposed.
 3. Those sources are sent to the Worker, which asks a hosted model to answer **using only them**,
    with inline citations like `[1]`.
 4. The page shows the answer and the exact sources, with links.
-
-If no model is connected, it runs in **evidence-only mode**: it still retrieves and shows the cited
-sources, so the demo never hard-fails in the room.
 
 ---
 
@@ -65,23 +60,6 @@ python3 -m http.server 8000
 Then visit `http://localhost:8000`. (Opening the file directly also works because the data is a
 plain script, but a local server is closer to production.)
 
----
-
-## Using it in the workshop
-- Drive it on the projector, and share the GitHub Pages link so people can try it on their phones.
-- Show a question, read the answer, then **open a cited source** to verify it. That click is the point.
-- Ask something the corpus does not cover, and show it say **"the sources do not cover this"** instead
-  of inventing an answer. That refusal is the hero.
-- Then let groups type their own questions.
-
-### Paired activity: "Cite or accept?"
-Each group takes a field (law, medicine, journalism, education) and a short stack of real decisions
-in it. For each decision they answer one question: **would you act on the AI's answer without a
-source, or not?** They place each decision on a line from "fine to accept" to "must cite or do not
-use," then draw their field's line: the level of stakes above which **no AI answer is usable without
-a checkable source**. Each group reports its line and the one example that flipped the moment a
-citation was required. The takeaway: in high-stakes work, a citation is not a nicety, it is the line
-between usable and dangerous.
 
 ---
 
